@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For My Bubu ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffdee9, #b5fffc);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Container */
+.container {
+  display: flex;
+  justify-content: center;
+  padding: 30px 15px;
+}
+
+/* Card */
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  max-width: 850px;
+  padding: 35px 30px;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  animation: glow 5s infinite alternate, fadeIn 2.5s ease;
+}
+
+/* Text */
+.card p {
+  margin-bottom: 22px;
+  line-height: 1.9;
+  color: #333;
+  font-size: 1.07rem;
+}
+
+/* Highlight sections */
+.love {
+  font-size: 1.35rem;
+  text-align: center;
+  color: #e63946;
+  font-weight: bold;
+  animation: pulse 2.5s infinite;
+}
+
+.names {
+  text-align: center;
+  font-size: 1.15rem;
+  color: #ff4d6d;
+}
+
+.ending {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #d63384;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 25px rgba(255,105,180,0.35); }
+  to { box-shadow: 0 0 45px rgba(255,105,180,0.7); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Floating Hearts */
+#hearts span {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .card {
+    padding: 25px 20px;
+  }
+  .card p {
+    font-size: 1rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music (autoplays after interaction on mobile) -->
+<audio id="bgm" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="card">
+
+    <p>
+      Sometimes, just thinking about you feels like sunlight quietly entering my chest.<br>
+      Not loud. Not dramatic.<br>
+      Just… warm enough to make my heart smile on its own.
+    </p>
+
+    <p>
+      When I feel alone, I don’t feel empty because you exist in my thoughts.<br>
+      And suddenly, loneliness turns into calm.<br>
+      I imagine a future where it’s you and me laughing over small things,
+      holding silence comfortably, choosing each other every single day.<br>
+      That thought alone feels like happiness.
+    </p>
+
+    <p>
+      That afternoon… when your phone was switched off<br>
+      I knew, logically, it was probably just charging.<br>
+      I knew my bubu would never leave me.<br>
+      And yet… that tiny 1% of my heart got scared.<br>
+      Not scared of losing you,<br>
+      but scared wondering… are you okay? are you hurting? are you carrying something alone?
+    </p>
+
+    <p>
+      My hands felt a little shaky.<br>
+      My breath wasn’t steady.<br>
+      I missed you more than words can explain.<br>
+      And in that moment, I wished I had told you right then
+      how deeply, endlessly, truly I love you.
+    </p>
+
+    <p>
+      That hour taught me something beautiful.<br>
+      Every second, every breath, every heartbeat whispered your name.<br>
+      I realized how much you care for me, how gently you love me,
+      how safe you make my heart feel.<br>
+      Some feelings can be explained.<br>
+      What I feel for you… can’t.
+    </p>
+
+    <p class="love">
+      I love you ❤️🤗<br>
+      I will always love you ❤️
+    </p>
+
+    <p class="names">
+      My bubu 🐼<br>
+      My cutu bubu 🥰😘<br>
+      My heart’s favorite place ❤️
+    </p>
+
+    <p>
+      And here we are at the beautiful end of 2025,
+      standing at the doorway of 2026.<br>
+      In just a month, it will be one whole year of us.
+    </p>
+
+    <p>
+      A year of togetherness, learning, growing,
+      holding on, and choosing each other.
+    </p>
+
+    <p>
+      At the end of every day, all I wish for is to see happiness in your eyes
+      to let every tear, every worry, every heaviness slowly fade away.
+    </p>
+
+    <p class="ending">
+      Me and you, being the strength for each other.<br>
+      The calm inside every storm.<br><br>
+      I love you.<br>
+      Always. ❤️
+    </p>
+
+  </div>
+</div>
+
+<!-- Hearts -->
+<div id="hearts"></div>
+
+<script>
+const hearts = document.getElementById('hearts');
+const audio = document.getElementById('bgm');
+
+// Floating hearts generator
+setInterval(() => {
+  const heart = document.createElement('span');
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+  hearts.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}, 350);
+
+// Start music after first interaction (mobile-friendly)
+document.addEventListener('click', () => {
+  audio.play().catch(() => {});
+}, { once: true });
+</script>
+
+</body>
+</html>
